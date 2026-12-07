@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>வேலன் கஃபே</title>
+<meta name="theme-color" content="#0f3d22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="வேலன் கஃபே">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#0f3d22;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b1a10}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font:600 20px system-ui,sans-serif;z-index:1;background:#0f3d22;transition:opacity .3s}
+#ld img{width:96px;height:96px;border-radius:22px}
+#ld.hide{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="ld"><img src="icon-192.png" alt=""><div>வேலன் கஃபே</div><div style="font-weight:400;font-size:15px;opacity:.8">திறக்கிறது…</div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbyi4KDs8Mo_FHolRILlZ9NdXujwv0y1ZhlkuARL9kf61hbjea4KJIp3M5ejLB2iTxph/exec" allow="clipboard-write" title="வேலன் கஃபே"></iframe>
+<script>
+document.getElementById('app').addEventListener('load',function(){document.getElementById('ld').classList.add('hide')});
+setTimeout(function(){document.getElementById('ld').classList.add('hide')},8000);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
